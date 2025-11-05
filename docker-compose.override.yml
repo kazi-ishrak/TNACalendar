@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  sqlserver:
+    environment:
+      - MSSQL_SA_PASSWORD=${DB_SA_PASSWORD:-YourStrong!Passw0rd}
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=TestCalendarDb;User Id=sa;Password=${DB_SA_PASSWORD:-YourStrong!Passw0rd};TrustServerCertificate=True;MultipleActiveResultSets=true
+      - Jwt__Key=${JWT_KEY:-YourSuperSecretKeyHere12345678901234567890}
+      - Jwt__Issuer=${JWT_ISSUER:-TestCalendar}
+      - Jwt__Audience=${JWT_AUDIENCE:-TestCalendarUsers}
+      - Jwt__ExpiryInMinutes=${JWT_EXPIRY_MINUTES:-30}
+      - Jwt__RefreshTokenExpiryInDays=${JWT_REFRESH_EXPIRY_DAYS:-7}
+    volumes:
+      - .:/src
+      - /src/bin
+      - /src/obj
+    command: ["dotnet", "watch", "run", "--urls", "http://+:80"]
+    ports:
+      - "5000:80"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+    ports:
+      - "5173:5173"
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+    depends_on:
+      - api

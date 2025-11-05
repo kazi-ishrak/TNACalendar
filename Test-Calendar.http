@@ -1,0 +1,6 @@
+@Test_Calendar_HostAddress = http://localhost:5047
+
+GET {{Test_Calendar_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

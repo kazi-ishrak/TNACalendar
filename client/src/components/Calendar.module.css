@@ -1,0 +1,98 @@
+.calendarContainer {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.calendarContainer :global(.fc) {
+  font-family: inherit;
+}
+
+.calendarContainer :global(.fc-header-toolbar) {
+  margin-bottom: 1rem !important;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.calendarContainer :global(.fc-button) {
+  background: #1976d2 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  color: white !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.calendarContainer :global(.fc-button:hover) {
+  background: #1565c0 !important;
+}
+
+.calendarContainer :global(.fc-button:not(:disabled).fc-button-active) {
+  background: #0d47a1 !important;
+}
+
+.calendarContainer :global(.fc-today-button) {
+  background: #4caf50 !important;
+}
+
+.calendarContainer :global(.fc-today-button:hover) {
+  background: #388e3c !important;
+}
+
+.calendarContainer :global(.fc-event) {
+  border-radius: 4px !important;
+  border: none !important;
+  padding: 2px 4px !important;
+  font-size: 0.875rem !important;
+  cursor: pointer !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.calendarContainer :global(.fc-event:hover) {
+  opacity: 0.8 !important;
+}
+
+.calendarContainer :global(.fc-daygrid-event) {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.calendarContainer :global(.fc-col-header) {
+  background: #f5f5f5 !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.calendarContainer :global(.fc-day-today) {
+  background: #fff3e0 !important;
+}
+
+.calendarContainer :global(.fc-view-harness) {
+  background: white !important;
+}
+
+@media (max-width: 768px) {
+  .calendarContainer {
+    padding: 0.5rem;
+  }
+
+  .calendarContainer :global(.fc-header-toolbar) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .calendarContainer :global(.fc-toolbar-chunk) {
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .calendarContainer :global(.fc-button) {
+    flex: 1 !important;
+    margin: 0 0.25rem !important;
+  }
+}
